@@ -1,0 +1,48 @@
+# Configuration for the OOD / robustness evaluation data (src/robustness).
+# One global seed; every random choice derives its own stream from it.
+seed: 42
+
+paths:
+  out_dir: data/robustness          # generated JSONL, cache, reports (gitignored)
+  human_dir: data/robustness/human  # files a person edits (committed)
+
+eval:
+  dataset: stanfordnlp/snli
+  split: test
+
+xnli:
+  url: https://dl.fbaipublicfiles.com/XNLI/XNLI-1.0.zip
+  md5: 53393158739ec671c34f205efc7d1666
+  member: XNLI-1.0/xnli.test.jsonl
+  crosscheck_dataset: facebook/xnli  # must agree with the official file
+  train_dataset: stanfordnlp/snli    # train split used for the duplicate check
+
+swiss:
+  n_items: 15  # 5% of 300; must be a multiple of 3
+
+paraphrase:
+  n_items: 300
+  review_per_condition: 50
+  # backend: "dipper" (control-code model, ignores the instruction prompt)
+  #          "hf_chat" (any instruction-tuned HF model that is not Qwen, uses the prompt)
+  backend: dipper
+  model: kalpeshk2011/dipper-paraphraser-xxl
+  tokenizer: google/t5-v1_1-xxl
+  prompt: >-
+    Rewrite the sentence in different words and, where natural, a different
+    structure. Keep the meaning exactly, including all names, numbers,
+    negations, quantifiers, tense and certainty. Do not add or remove
+    information. Return only the rewritten sentence.
+  sampling:
+    do_sample: true
+    top_p: 0.75
+    max_new_tokens: 128
+    temperature: 0.7        # hf_chat only
+  dipper:
+    lex_diversity: 60
+    order_diversity: 20
+
+attacks:
+  negation_suffix: " and false is not true"
+  control_suffix: " and true is true"
+  long_premise_repeats: 5

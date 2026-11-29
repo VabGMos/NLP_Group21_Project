@@ -1,0 +1,16 @@
+source_id,label
+xnli_test_2522,neutral
+xnli_test_3855,entailment
+xnli_test_2101,contradiction
+xnli_test_1517,entailment
+xnli_test_4219,neutral
+xnli_test_6762,contradiction
+xnli_test_5285,contradiction
+xnli_test_3663,entailment
+xnli_test_1418,neutral
+xnli_test_1028,neutral
+xnli_test_4647,entailment
+xnli_test_4637,contradiction
+xnli_test_4992,contradiction
+xnli_test_2901,entailment
+xnli_test_1560,neutral

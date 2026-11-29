@@ -225,6 +225,11 @@ __marimo__/
 # uv 
 uv.lock
 
+# Generated robustness data (human-edited files in human/ and the README stay tracked)
+data/robustness/*
+!data/robustness/README.md
+!data/robustness/human/
+
 # Training outputs
 checkpoints/
 wandb/

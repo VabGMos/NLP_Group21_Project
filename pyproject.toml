@@ -34,3 +34,17 @@ torchaudio = { index = "pytorch-cu128" }
 [[tool.uv.index]]
 name = "pytorch-cu128"
 url = "https://download.pytorch.org/whl/cu128"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+# Only needed to run the paraphrase stage: uv sync --group paraphrase
+paraphrase = [
+    "accelerate>=1.0.0",
+    "sentencepiece>=0.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
