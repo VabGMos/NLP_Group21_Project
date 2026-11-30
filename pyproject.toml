@@ -44,6 +44,10 @@ paraphrase = [
     "accelerate>=1.0.0",
     "sentencepiece>=0.2.0",
 ]
+# Only needed to evaluate the LoRA adapters (project_3/robustness_eval): uv sync --group eval
+eval = [
+    "peft>=0.12.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
