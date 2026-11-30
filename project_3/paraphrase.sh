@@ -3,23 +3,25 @@
 #SBATCH --partition=gpu_a100
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=9
 #SBATCH --gpus=1
+#SBATCH --mem=16G
 
 date '+[%H:%M:%S-%d/%m/%y]'
 
-PROJECT_HOME=${HOME}/NLP_Group21_Project #Change to the directory you have saved the project
+set -e
+
+PROJECT_HOME=${PROJECT_HOME:-${SLURM_SUBMIT_DIR}} # submit with: cd <project dir>; sbatch project_3/paraphrase.sh
 CONFIG="configs/robustness.yaml" # model, prompt, sampling, seed and sample size live here
 
-echo "Activating environment"
-#Add the path to the virtual environment you have created
-#(needs: uv sync --group paraphrase, or pip install accelerate sentencepiece)
-source ${PROJECT_HOME}/.venv/bin/activate
-
-export HF_HOME=/projects/0/gusr0466/eilia/hf_cache
-export HF_DATASETS_CACHE=${HF_HOME}/datasets
-
 cd "${PROJECT_HOME}"
+
+echo "Activating environment"
+uv sync --group paraphrase
+source .venv/bin/activate
+
+export HF_HOME=${TMPDIR:-/tmp}/huggingface # node-local scratch; /tmp can be RAM-backed and counts towards the job's memory
+export HF_DATASETS_CACHE=${HF_HOME}/datasets
 
 echo "Downloading paraphrase model"
 python3 - <<'EOF'
@@ -27,8 +29,9 @@ from huggingface_hub import snapshot_download
 from src.robustness.common import load_config
 
 cfg = load_config("configs/robustness.yaml")["paraphrase"]
-for repo in {cfg["model"], cfg["tokenizer"]}:
-    snapshot_download(repo, max_workers=1)
+snapshot_download(cfg["model"], max_workers=1)
+# The tokenizer repo also holds the full T5-XXL weights (tens of GB); only the tokenizer files are needed.
+snapshot_download(cfg["tokenizer"], max_workers=1, allow_patterns=["*.json", "*.model", "*.txt"])
 EOF
 
 echo "Starting paraphrasing"

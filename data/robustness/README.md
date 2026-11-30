@@ -67,6 +67,21 @@ df = load_condition("xnli_de")  # columns: premise, hypothesis, label (int), lab
   change), chosen deterministically from the seed and `source_id`; the original and edited word are in `meta`.
   Items with no qualifying word are skipped and logged in `reports/attack_typo_skipped.json`.
 
+## Evaluating the models (project_3/robustness_eval)
+
+Models and conditions are listed in [`configs/robustness_eval.yaml`](../../configs/robustness_eval.yaml)
+(zero-shot and few-shot prompted Qwen from `project_3/topic1`, three seeds of the final LoRA adapter from
+`project_3/2_fine_tuning`). Two stages, each rerunnable:
+
+```bash
+sbatch project_3/eval_robustness.sh                       # GPU: predictions -> data/robustness/eval/predictions/<model>/<condition>.jsonl
+python -m project_3.robustness_eval.summarise             # CPU: results_by_condition.csv, comparisons.csv, summary.md, figure
+```
+
+`comparisons.csv` scores each shifted condition against its reference on the same `source_id`s (accuracy change with
+a paired bootstrap interval, share of flipped predictions, exact McNemar p-value); the LoRA seeds also get a mean row.
+`original_en` doubles as a check: its accuracy must reproduce the stored SNLI test accuracy of each model.
+
 ## Known limitations
 
 - XNLI German is human-translated text, so it carries translation artefacts; it also shifts genre/domain

@@ -229,6 +229,7 @@ uv.lock
 data/robustness/*
 !data/robustness/README.md
 !data/robustness/human/
+project_3/robustness_eval/logs/*.out
 
 # Training outputs
 checkpoints/
