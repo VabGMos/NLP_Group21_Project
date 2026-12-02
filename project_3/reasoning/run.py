@@ -16,6 +16,7 @@ Evaluation sets (``--eval_set``) are the same as topic1: ``val`` (fixed 2,000-pa
 Examples (from the repository root):
 
     python -m project_3.reasoning.run --name smoke --n 8 --max_new_tokens 256
+    python -m project_3.reasoning.run --name smoke_nt --n 8 --no_thinking   # restricted scoring, never invalid
     python -m project_3.reasoning.run --name q3_4b_test --model_id Qwen/Qwen3-4B --eval_set test
 
 Every finished batch is appended to results/<name>.partial.jsonl (full generations, including
@@ -51,7 +52,9 @@ def parse_args(argv=None):
     a.add_argument("--n", type=int, default=None, help="number of pairs (default: 2000 for val, all otherwise)")
     a.add_argument("--framing", default="words", choices=list(FRAMINGS))
     a.add_argument("--instruction", default="definitions", choices=["minimal", "definitions", "course"])
-    a.add_argument("--no_thinking", action="store_true", help="switch the model's thinking mode off (direct answer)")
+    a.add_argument("--no_thinking", action="store_true",
+                   help="thinking off: no text is generated; the model's template gets an empty think block "
+                        "and the best of the three allowed answers is picked by log-probability")
     a.add_argument("--max_new_tokens", type=int, default=1000, help="budget for reasoning + answer")
     a.add_argument("--greedy", action="store_true",
                    help="greedy decoding; Qwen3 advises against it for thinking, so sampling is the default")
@@ -120,6 +123,56 @@ def generate_batch(tokenizer, model, device, items, args, seed: int) -> list:
     return recs
 
 
+def score_batch(tokenizer, model, device, items, args) -> list:
+    """Restricted choice, no free text: pick the allowed answer with the highest log-probability.
+
+    Used when thinking is off. Each allowed answer is teacher-forced after the prompt (which
+    ends in the template's empty think block) and its token log-probs are summed, so the
+    prediction is always one of the three labels and nothing else is generated.
+    """
+    answers = FRAMINGS[args.framing]["answers"]
+    prompts = [
+        tokenizer(
+            tokenizer.apply_chat_template(
+                build_messages(it, args.framing, args.instruction),
+                add_generation_prompt=True, tokenize=False, enable_thinking=False,
+            ),
+            add_special_tokens=False,
+        )["input_ids"]
+        for it in items
+    ]
+    answer_ids = [tokenizer.encode(a, add_special_tokens=False) for a in answers]
+    scores = torch.zeros(len(items), len(answers))
+    for j, a in enumerate(answer_ids):
+        n = len(a)
+        seqs = [p + a for p in prompts]
+        width = max(map(len, seqs))
+        ids = torch.full((len(seqs), width), tokenizer.pad_token_id, dtype=torch.long)
+        mask = torch.zeros((len(seqs), width), dtype=torch.long)
+        for i, s in enumerate(seqs):
+            ids[i, width - len(s):] = torch.tensor(s)
+            mask[i, width - len(s):] = 1
+        pos = (mask.cumsum(-1) - 1).clamp(min=0)
+        with torch.inference_mode():
+            logits = model(input_ids=ids.to(device), attention_mask=mask.to(device),
+                           position_ids=pos.to(device), logits_to_keep=n + 1).logits
+        # with left padding the answer is the last n tokens; token t is predicted one position earlier
+        logp = torch.log_softmax(logits.float(), dim=-1)[:, :n, :]
+        target = torch.tensor(a, device=logp.device).view(1, n, 1).expand(len(items), n, 1)
+        scores[:, j] = logp.gather(-1, target).squeeze(-1).sum(-1).cpu()
+
+    recs = []
+    for it, row, p in zip(items, scores, prompts):
+        pred = int(row.argmax())
+        recs.append({
+            "id": it["id"], "source_id": it.get("source_id", it["id"]), "gold": it["label"],
+            "pred": pred, "answer": answers[pred], "finished": True,
+            "prompt_tokens": len(p), "new_tokens": len(answer_ids[pred]),
+            "answer_logprobs": row.tolist(), "answer_mass": float(row.exp().sum()),
+        })
+    return recs
+
+
 def load_partial(path: Path) -> list:
     if not path.exists():
         return []
@@ -151,8 +204,11 @@ def run(args) -> dict:
     tokenizer, model, device = load_model(args.model_id, args.dtype, args.device)
     t0 = time.time()
     for s in tqdm(range(0, len(todo), args.batch_size), desc=args.name):
-        batch = generate_batch(tokenizer, model, device, todo[s:s + args.batch_size], args,
-                               seed=args.sample_seed + len(recs))
+        chunk = todo[s:s + args.batch_size]
+        if args.no_thinking:
+            batch = score_batch(tokenizer, model, device, chunk, args)
+        else:
+            batch = generate_batch(tokenizer, model, device, chunk, args, seed=args.sample_seed + len(recs))
         with open(partial, "a", encoding="utf-8") as fh:
             fh.writelines(json.dumps(r) + "\n" for r in batch)
         recs.extend(batch)
