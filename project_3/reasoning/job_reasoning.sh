@@ -40,6 +40,6 @@ export PYTHONPATH="${PROJECT_HOME}:${PYTHONPATH}"
 export TOKENIZERS_PARALLELISM=false
 
 echo "job ${SLURM_JOB_ID} on $(hostname); args: $*"
-python -u -m project_3.reasoning.run "$@"
+python -u -m project_3.reasoning.run --max_new_tokens 4096 "$@" 
 
 date '+[%H:%M:%S-%d/%m/%y]'

@@ -79,12 +79,22 @@ def load_model(model_id: str, dtype: str, device: str = None):
     return tokenizer, model, device
 
 
-def split_reasoning(text: str) -> tuple:
-    """(reasoning, final answer); the answer is empty if the model never closed its thinking."""
-    if THINK_END not in text:
-        return text, ""
-    reasoning, answer = text.rsplit(THINK_END, 1)
-    return reasoning, answer.strip()
+def split_reasoning(text: str, finished: bool = True) -> tuple:
+    """(reasoning, final answer).
+
+    Text without a ``</think>`` is the answer itself if the model finished (it answered
+    directly, e.g. thinking off); if it ran out of tokens while thinking there is no answer.
+    """
+    if THINK_END in text:
+        reasoning, answer = text.rsplit(THINK_END, 1)
+        return reasoning, answer.strip()
+    return ("", text.strip()) if finished else (text, "")
+
+
+def parse_generation(text: str, finished: bool, framing: str) -> tuple:
+    """(answer text, label id or -1) of one generation."""
+    answer = split_reasoning(text, finished)[1]
+    return answer, parse_answer(answer, framing) if answer else -1
 
 
 def generate_batch(tokenizer, model, device, items, args, seed: int) -> list:
@@ -111,12 +121,11 @@ def generate_batch(tokenizer, model, device, items, args, seed: int) -> list:
     texts = tokenizer.batch_decode(new, skip_special_tokens=True)
     recs = []
     for it, ids, text, n_prompt in zip(items, new, texts, enc["attention_mask"].sum(-1).tolist()):
-        reasoning, answer = split_reasoning(text)
         finished = bool(torch.isin(ids, eos).any())
+        answer, pred = parse_generation(text, finished, args.framing)
         recs.append({
             "id": it["id"], "source_id": it.get("source_id", it["id"]), "gold": it["label"],
-            "pred": parse_answer(answer, args.framing) if answer else -1,
-            "answer": answer, "finished": finished,
+            "pred": pred, "answer": answer, "finished": finished,
             "prompt_tokens": n_prompt, "new_tokens": int((ids != tokenizer.pad_token_id).sum()),
             "text": text,
         })
@@ -173,11 +182,16 @@ def score_batch(tokenizer, model, device, items, args) -> list:
     return recs
 
 
-def load_partial(path: Path) -> list:
+def load_partial(path: Path, framing: str) -> list:
+    """Earlier generations of this run; re-parsed with the current parser, so parser fixes apply."""
     if not path.exists():
         return []
     with open(path, encoding="utf-8") as fh:
-        return [json.loads(line) for line in fh if line.strip()]
+        recs = [json.loads(line) for line in fh if line.strip()]
+    for r in recs:
+        if "text" in r:
+            r["answer"], r["pred"] = parse_generation(r["text"], r["finished"], framing)
+    return recs
 
 
 def summarise(recs: list) -> dict:
@@ -196,13 +210,16 @@ def run(args) -> dict:
     items = eval_items(args.eval_set, args.n)
     RESULTS_DIR.mkdir(exist_ok=True)
     partial = RESULTS_DIR / f"{args.name}.partial.jsonl"
-    recs = load_partial(partial)
+    recs = load_partial(partial, args.framing)
     done = {r["id"] for r in recs}
     todo = [it for it in items if it["id"] not in done]
     print(f"{args.name}: {len(done)} done, {len(todo)} to go, model {args.model_id}", flush=True)
 
-    tokenizer, model, device = load_model(args.model_id, args.dtype, args.device)
     t0 = time.time()
+    if todo:
+        tokenizer, model, device = load_model(args.model_id, args.dtype, args.device)
+    else:
+        device = "none (all generations already on disk)"
     for s in tqdm(range(0, len(todo), args.batch_size), desc=args.name):
         chunk = todo[s:s + args.batch_size]
         if args.no_thinking:
