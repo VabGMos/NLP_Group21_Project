@@ -1,0 +1,14 @@
+# Topic 1 (prompting) environment, runs on Apple Silicon (MPS) or CPU.
+# Kept separate from the repo's pyproject.toml, which pins CUDA builds of torch.
+torch>=2.8
+transformers>=4.57
+datasets>=4.5
+numpy
+pandas
+scipy
+scikit-learn
+baycomp>=1.0.3
+matplotlib
+tqdm
+ipykernel
+nbconvert

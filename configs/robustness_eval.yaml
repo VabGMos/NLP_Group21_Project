@@ -1,0 +1,76 @@
+# Which models are evaluated on which robustness conditions (project_3/robustness_eval).
+# Paths are relative to the repository root.
+seed: 42
+batch_size: 32
+bootstrap_samples: 2000
+data_dir: data/robustness            # where src/robustness wrote the condition JSONL files
+output_dir: data/robustness/eval     # predictions/ and the summary tables go here
+
+# Conditions to run. Every name must exist as <data_dir>/<name>.jsonl.
+conditions:
+  - original_en
+  - xnli_en
+  - xnli_de
+  - swiss_gsw
+  - swiss_matched_de
+  - swiss_matched_en
+  - paraphrase_original
+  - paraphrase_premise
+  - paraphrase_hypothesis
+  - paraphrase_original_filtered
+  - paraphrase_premise_filtered
+  - paraphrase_hypothesis_filtered
+  - attack_negation
+  - attack_control
+  - attack_long_premise
+  - attack_typo
+
+# Paired comparisons: `condition` is scored against `reference` on the shared source_ids.
+comparisons:
+  - {condition: xnli_de, reference: xnli_en}
+  - {condition: swiss_gsw, reference: swiss_matched_de}
+  - {condition: swiss_gsw, reference: swiss_matched_en}
+  - {condition: swiss_matched_de, reference: swiss_matched_en}
+  - {condition: paraphrase_premise, reference: paraphrase_original}
+  - {condition: paraphrase_hypothesis, reference: paraphrase_original}
+  - {condition: paraphrase_premise_filtered, reference: paraphrase_original_filtered}
+  - {condition: paraphrase_hypothesis_filtered, reference: paraphrase_original_filtered}
+  - {condition: attack_negation, reference: original_en}
+  - {condition: attack_control, reference: original_en}
+  - {condition: attack_long_premise, reference: original_en}
+  - {condition: attack_typo, reference: original_en}
+
+models:
+  # Best 0-shot prompt chosen on SNLI validation (project_3/topic1/results/t1_sweep_log.json, "best_0shot").
+  zero_shot:
+    type: prompt
+    base_model: Qwen/Qwen2.5-0.5B-Instruct
+    dtype: float16
+    prompt: {framing: words, instruction: minimal, shots: 0, order: grouped, demo_seed: 0, placement: system}
+    expected_test_accuracy: 0.7579   # topic1 result on the full SNLI test; original_en must reproduce it
+
+  # Best few-shot prompt ("best_fewshot"): 2 demonstrations per label, shuffled, as chat turns.
+  few_shot:
+    type: prompt
+    base_model: Qwen/Qwen2.5-0.5B-Instruct
+    dtype: float16
+    prompt: {framing: words, instruction: minimal, shots: 2, order: shuffled, demo_seed: 1, placement: chat}
+    expected_test_accuracy: 0.7351
+
+  # Final LoRA setting (r=32, alpha=128, attention modules, no dropout, full SNLI train), three seeds.
+  lora_s0:
+    type: lora
+    run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s0
+    expected_test_accuracy: 0.9098
+  lora_s1:
+    type: lora
+    run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s1
+    expected_test_accuracy: 0.9074
+  lora_s2:
+    type: lora
+    run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s2
+    expected_test_accuracy: 0.9096
+
+# Models reported together as mean +- std over members (seeds) in the summary.
+groups:
+  lora: [lora_s0, lora_s1, lora_s2]

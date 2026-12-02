@@ -1,0 +1,259 @@
+{
+ "best_0shot": {
+  "framing": "words",
+  "instruction": "minimal",
+  "shots": 0,
+  "order": "grouped",
+  "demo_seed": 0,
+  "placement": "system",
+  "decision": "score"
+ },
+ "best_fewshot": {
+  "framing": "words",
+  "instruction": "minimal",
+  "shots": 2,
+  "order": "shuffled",
+  "demo_seed": 1,
+  "placement": "chat",
+  "decision": "score"
+ },
+ "best": {
+  "framing": "words",
+  "instruction": "minimal",
+  "shots": 0,
+  "order": "grouped",
+  "demo_seed": 0,
+  "placement": "system",
+  "decision": "score"
+ },
+ "runs": [
+  {
+   "stage": "1 framing",
+   "name": "t1_val_letters_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.6215
+  },
+  {
+   "stage": "1 framing",
+   "name": "t1_val_letters_minimal_k0_greedy",
+   "eval_set": "val",
+   "accuracy": 0.6025
+  },
+  {
+   "stage": "1 framing",
+   "name": "t1_val_words_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "1 framing",
+   "name": "t1_val_words_minimal_k0_greedy",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "1 framing",
+   "name": "t1_val_yes_maybe_no_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.7085
+  },
+  {
+   "stage": "1 framing",
+   "name": "t1_val_yes_maybe_no_minimal_k0_greedy",
+   "eval_set": "val",
+   "accuracy": 0.7085
+  },
+  {
+   "stage": "2 instruction",
+   "name": "t1_val_words_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "2 instruction",
+   "name": "t1_val_words_definitions_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.736
+  },
+  {
+   "stage": "2 instruction",
+   "name": "t1_val_words_course_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.751
+  },
+  {
+   "stage": "3 shots",
+   "name": "t1_val_words_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "3 shots",
+   "name": "t1_val_words_minimal_k1_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6175
+  },
+  {
+   "stage": "3 shots",
+   "name": "t1_val_words_minimal_k2_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6255
+  },
+  {
+   "stage": "3 shots",
+   "name": "t1_val_words_minimal_k3_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.5835
+  },
+  {
+   "stage": "3 shots (k>=1)",
+   "name": "t1_val_words_minimal_k1_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6175
+  },
+  {
+   "stage": "3 shots (k>=1)",
+   "name": "t1_val_words_minimal_k2_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6255
+  },
+  {
+   "stage": "3 shots (k>=1)",
+   "name": "t1_val_words_minimal_k3_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.5835
+  },
+  {
+   "stage": "4 order",
+   "name": "t1_val_words_minimal_k2_grouped_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6255
+  },
+  {
+   "stage": "4 order",
+   "name": "t1_val_words_minimal_k2_shuffled_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.663
+  },
+  {
+   "stage": "4 order",
+   "name": "t1_val_words_minimal_k2_reversed_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.604
+  },
+  {
+   "stage": "5 demo choice",
+   "name": "t1_val_words_minimal_k2_shuffled_ds0_system_score",
+   "eval_set": "val",
+   "accuracy": 0.663
+  },
+  {
+   "stage": "5 demo choice",
+   "name": "t1_val_words_minimal_k2_shuffled_ds1_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6695
+  },
+  {
+   "stage": "5 demo choice",
+   "name": "t1_val_words_minimal_k2_shuffled_ds2_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6325
+  },
+  {
+   "stage": "6 placement",
+   "name": "t1_val_words_minimal_k2_shuffled_ds1_system_score",
+   "eval_set": "val",
+   "accuracy": 0.6695
+  },
+  {
+   "stage": "6 placement",
+   "name": "t1_val_words_minimal_k2_shuffled_ds1_chat_score",
+   "eval_set": "val",
+   "accuracy": 0.7415
+  },
+  {
+   "stage": "best prompt",
+   "name": "t1_val_words_minimal_k0_score",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "best prompt",
+   "name": "t1_val_words_minimal_k2_shuffled_ds1_chat_score",
+   "eval_set": "val",
+   "accuracy": 0.7415
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_greedy",
+   "eval_set": "val",
+   "accuracy": 0.7525
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.3_p0.9_ss0",
+   "eval_set": "val",
+   "accuracy": 0.755
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.3_p0.9_ss1",
+   "eval_set": "val",
+   "accuracy": 0.754
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.3_p0.9_ss2",
+   "eval_set": "val",
+   "accuracy": 0.7565
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.7_p0.9_ss0",
+   "eval_set": "val",
+   "accuracy": 0.7495
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.7_p0.9_ss1",
+   "eval_set": "val",
+   "accuracy": 0.746
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t0.7_p0.9_ss2",
+   "eval_set": "val",
+   "accuracy": 0.742
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t1.0_p0.9_ss0",
+   "eval_set": "val",
+   "accuracy": 0.7395
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t1.0_p0.9_ss1",
+   "eval_set": "val",
+   "accuracy": 0.736
+  },
+  {
+   "stage": "7 sampling",
+   "name": "t1_val_words_minimal_k0_sample_t1.0_p0.9_ss2",
+   "eval_set": "val",
+   "accuracy": 0.7305
+  },
+  {
+   "stage": "8 test",
+   "name": "t1_test_words_minimal_k0_score",
+   "eval_set": "test",
+   "accuracy": 0.7579397394136808
+  },
+  {
+   "stage": "8 test",
+   "name": "t1_test_words_minimal_k2_shuffled_ds1_chat_score",
+   "eval_set": "test",
+   "accuracy": 0.7351384364820847
+  }
+ ]
+}
