@@ -58,17 +58,22 @@ models:
     expected_test_accuracy: 0.7351
 
   # Final LoRA setting (r=32, alpha=128, attention modules, no dropout, full SNLI train), three seeds.
+  # `lora` repeats the training setting (r, target modules, train pairs) so the cost plots can
+  # count trainable parameters and training FLOPs without the adapter files.
   lora_s0:
     type: lora
     run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s0
+    lora: {r: 32, target_modules: [q_proj, k_proj, v_proj, o_proj], train_pairs: 549367, epochs: 1}
     expected_test_accuracy: 0.9098
   lora_s1:
     type: lora
     run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s1
+    lora: {r: 32, target_modules: [q_proj, k_proj, v_proj, o_proj], train_pairs: 549367, epochs: 1}
     expected_test_accuracy: 0.9074
   lora_s2:
     type: lora
     run_dir: project_3/2_fine_tuning/runs/r32_a128_attn_d0.0_nfull_s2
+    lora: {r: 32, target_modules: [q_proj, k_proj, v_proj, o_proj], train_pairs: 549367, epochs: 1}
     expected_test_accuracy: 0.9096
 
 # Models reported together as mean +- std over members (seeds) in the summary.
