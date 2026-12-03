@@ -36,7 +36,7 @@ from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
 
 from project_3.topic1.model import pick_device
-from project_3.topic1.prompts import FRAMINGS, build_messages, parse_answer
+from project_3.topic1.prompts import FRAMINGS, INSTRUCTIONS, build_messages, parse_answer
 from project_3.topic1.run import eval_items, metrics
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
@@ -51,7 +51,7 @@ def parse_args(argv=None):
     a.add_argument("--eval_set", default="val", help="'val', 'test', or a robustness condition name / JSONL path")
     a.add_argument("--n", type=int, default=None, help="number of pairs (default: 2000 for val, all otherwise)")
     a.add_argument("--framing", default="words", choices=list(FRAMINGS))
-    a.add_argument("--instruction", default="definitions", choices=["minimal", "definitions", "course"])
+    a.add_argument("--instruction", default="snli", choices=list(INSTRUCTIONS))
     a.add_argument("--no_thinking", action="store_true",
                    help="thinking off: no text is generated; the model's template gets an empty think block "
                         "and the best of the three allowed answers is picked by log-probability")
@@ -197,7 +197,10 @@ def load_partial(path: Path, framing: str) -> list:
 def summarise(recs: list) -> dict:
     m = metrics([r["gold"] for r in recs], [r["pred"] for r in recs])
     fin = [r for r in recs if r["finished"]]
+    # rows: gold entailment/neutral/contradiction; columns: predicted e/n/c and invalid (-1)
+    confusion = [[sum(r["gold"] == g and r["pred"] == p for r in recs) for p in (0, 1, 2, -1)] for g in (0, 1, 2)]
     m.update(
+        confusion=confusion,
         truncated_rate=1 - len(fin) / len(recs),
         accuracy_finished=float(np.mean([r["gold"] == r["pred"] for r in fin])) if fin else None,
         mean_new_tokens=float(np.mean([r["new_tokens"] for r in recs])),
@@ -246,6 +249,7 @@ def run(args) -> dict:
           f"invalid {m['invalid_rate']:.3f} | truncated {m['truncated_rate']:.3f} | "
           f"new tokens {m['mean_new_tokens']:.0f} | pred dist {np.round(m['pred_distribution'], 2).tolist()}",
           flush=True)
+    print("confusion (rows gold e/n/c; cols pred e/n/c/invalid):", m["confusion"], flush=True)
     return out
 
 
