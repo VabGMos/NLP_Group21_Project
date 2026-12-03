@@ -75,3 +75,21 @@ def test_end_to_end_tables_skip_missing_and_group_seeds(tmp_path):
     assert any(str(m).startswith("m (mean of 2)") for m in by_condition["model"])
     md = summarise.to_markdown(by_condition, comparisons, missing)
     assert "Missing predictions" in md and "attack_typo vs original_en" in md
+
+
+def test_parse_eval_log(tmp_path):
+    from project_3.robustness_eval.plots import parse_log
+
+    log = tmp_path / "eval.out"
+    log.write_text(
+        "[zero_shot] original_en: n=100 acc=0.7500 (3s)\n[lora_s0] original_en: n=100 acc=0.9000 (1s)\n"
+        "## Change in accuracy vs reference, in points (share of changed predictions)\n\n"
+        "| pair | few_shot | lora (mean of 3) | lora_s0 | zero_shot |\n|---|---|---|---|---|\n"
+        "| attack_typo vs original_en | -8.4 (flip 20.2) | -6.8 (flip 10.6) | -7.2 (flip 10.7) | -7.1 (flip 17.1) |\n",
+        encoding="utf-8",
+    )
+    acc, comp = parse_log(log)
+    assert acc.to_dict("records")[1] == {"model": "lora_s0", "condition": "original_en", "n": 100, "accuracy": 0.9}
+    assert set(comp["model"]) == {"few_shot", "lora_s0", "zero_shot"}  # the "mean of 3" column is recomputed, not parsed
+    row = comp[comp["model"] == "lora_s0"].iloc[0]
+    assert (row["delta_pts"], row["flip_pct"], row["reference"]) == (-7.2, 10.7, "original_en")

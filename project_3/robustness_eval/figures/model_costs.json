@@ -1,0 +1,47 @@
+{
+ "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "params_base_total": 494032768,
+ "params_base_non_embedding": 357898112,
+ "models": {
+  "zero_shot": {
+   "params_total": 494032768,
+   "params_trained": 0,
+   "prompt_tokens": 81.625,
+   "forward_passes": 3,
+   "flops_per_example": 181107981856.0,
+   "train_flops": 0.0
+  },
+  "few_shot": {
+   "params_total": 494032768,
+   "params_trained": 0,
+   "prompt_tokens": 353.625,
+   "forward_passes": 3,
+   "flops_per_example": 765197700640.0,
+   "train_flops": 0.0
+  },
+  "lora_s0": {
+   "params_total": 498358144,
+   "params_trained": 4325376,
+   "prompt_tokens": 103.625,
+   "forward_passes": 1,
+   "flops_per_example": 76067534176.0,
+   "train_flops": 8.378352219185216e+16
+  },
+  "lora_s1": {
+   "params_total": 498358144,
+   "params_trained": 4325376,
+   "prompt_tokens": 103.625,
+   "forward_passes": 1,
+   "flops_per_example": 76067534176.0,
+   "train_flops": 8.378352219185216e+16
+  },
+  "lora_s2": {
+   "params_total": 498358144,
+   "params_trained": 4325376,
+   "prompt_tokens": 103.625,
+   "forward_passes": 1,
+   "flops_per_example": 76067534176.0,
+   "train_flops": 8.378352219185216e+16
+  }
+ }
+}

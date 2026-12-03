@@ -56,6 +56,22 @@ INSTRUCTIONS = {
         "You are a bot that predicts whether a hypothesis follows from a premise "
         "(natural language inference). The options are: {options}. {reply}"
     ),
+    # follows the SNLI annotation guideline (premise = photo caption, same scene) and
+    # counters the tendency of reasoning models to answer neutral for any unmentioned detail
+    "snli": (
+        "You are given a premise, the caption of a photo, and a hypothesis. Decide how they relate, "
+        "assuming both sentences describe the same scene, the same people and the same objects.\n"
+        "- entailment: the hypothesis is definitely true given the premise, or very likely true "
+        "(a natural paraphrase, a generalisation, an obvious inference).\n"
+        "- contradiction: the hypothesis is definitely false given the premise. It describes "
+        "something that cannot hold in that scene (a different activity, place, object, number "
+        "of people or clashing attribute), even if the premise does not literally deny it.\n"
+        "- neutral: the hypothesis could be true or false because it adds a specific detail "
+        "that the premise neither supports nor excludes.\n"
+        "Do not answer neutral just because a detail is not mentioned: if the hypothesis fits "
+        "the scene choose entailment, and if it clashes with the scene choose contradiction. "
+        "Think briefly. The options are: {options}. {reply}"
+    ),
 }
 
 

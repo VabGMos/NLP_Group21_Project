@@ -1,0 +1,146 @@
+[16:25:37-30/11/26]
+Activating environment
+Resolved 133 packages in 2.17s
+Prepared 1 package in 71ms
+Uninstalled 1 package in 62ms
+Installed 1 package in 27ms
+ + peft==0.22.0
+ - sentencepiece==0.2.3
+job 29884205 on gcn25.local.snellius.surf.nl; args: 
+[zero_shot] loading (prompt)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 87/290 [00:00<00:00, 860.40it/s]Loading weights:  60%|██████    | 174/290 [00:00<00:00, 404.00it/s]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 555.00it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 561.41it/s]
+[zero_shot] original_en: n=9824 acc=0.7567 (28s)
+[zero_shot] xnli_en: n=5010 acc=0.6810 (16s)
+[zero_shot] xnli_de: n=5010 acc=0.5701 (19s)
+[zero_shot] swiss_gsw: n=15 acc=0.2667 (0s)
+[zero_shot] swiss_matched_de: n=15 acc=0.5333 (0s)
+[zero_shot] swiss_matched_en: n=15 acc=0.7333 (0s)
+[zero_shot] paraphrase_original: n=300 acc=0.7733 (1s)
+[zero_shot] paraphrase_premise: n=300 acc=0.7367 (1s)
+[zero_shot] paraphrase_hypothesis: n=300 acc=0.7000 (1s)
+[zero_shot] paraphrase_original_filtered: n=300 acc=0.7733 (1s)
+[zero_shot] paraphrase_premise_filtered: n=300 acc=0.7367 (1s)
+[zero_shot] paraphrase_hypothesis_filtered: n=300 acc=0.7000 (1s)
+[zero_shot] attack_negation: n=9824 acc=0.5078 (28s)
+[zero_shot] attack_control: n=9824 acc=0.7457 (28s)
+[zero_shot] attack_long_premise: n=9824 acc=0.7064 (31s)
+[zero_shot] attack_typo: n=9772 acc=0.6860 (28s)
+[few_shot] loading (prompt)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 2652.74it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2729.67it/s]
+Generating test split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 10000/10000 [00:00<00:00, 583263.20 examples/s]
+Generating validation split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 10000/10000 [00:00<00:00, 1724560.67 examples/s]
+Generating train split:   0%|          | 0/550152 [00:00<?, ? examples/s]Generating train split:  70%|██████▉   | 384000/550152 [00:00<00:00, 3817441.05 examples/s]Generating train split: 100%|██████████| 550152/550152 [00:00<00:00, 3843599.12 examples/s]
+[few_shot] original_en: n=9824 acc=0.7352 (92s)
+[few_shot] xnli_en: n=5010 acc=0.6565 (49s)
+[few_shot] xnli_de: n=5010 acc=0.5539 (52s)
+[few_shot] swiss_gsw: n=15 acc=0.3333 (0s)
+[few_shot] swiss_matched_de: n=15 acc=0.6000 (0s)
+[few_shot] swiss_matched_en: n=15 acc=0.7333 (0s)
+[few_shot] paraphrase_original: n=300 acc=0.7533 (3s)
+[few_shot] paraphrase_premise: n=300 acc=0.6933 (3s)
+[few_shot] paraphrase_hypothesis: n=300 acc=0.6933 (3s)
+[few_shot] paraphrase_original_filtered: n=300 acc=0.7533 (3s)
+[few_shot] paraphrase_premise_filtered: n=300 acc=0.6933 (3s)
+[few_shot] paraphrase_hypothesis_filtered: n=300 acc=0.6933 (3s)
+[few_shot] attack_negation: n=9824 acc=0.3576 (94s)
+[few_shot] attack_control: n=9824 acc=0.5299 (93s)
+[few_shot] attack_long_premise: n=9824 acc=0.6897 (98s)
+[few_shot] attack_typo: n=9772 acc=0.6510 (92s)
+[lora_s0] loading (lora)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 10385.58it/s]
+[lora_s0] original_en: n=9824 acc=0.9105 (19s)
+[lora_s0] xnli_en: n=5010 acc=0.7966 (10s)
+[lora_s0] xnli_de: n=5010 acc=0.6563 (11s)
+[lora_s0] swiss_gsw: n=15 acc=0.2667 (0s)
+[lora_s0] swiss_matched_de: n=15 acc=0.8667 (0s)
+[lora_s0] swiss_matched_en: n=15 acc=0.9333 (0s)
+[lora_s0] paraphrase_original: n=300 acc=0.9033 (1s)
+[lora_s0] paraphrase_premise: n=300 acc=0.8500 (1s)
+[lora_s0] paraphrase_hypothesis: n=300 acc=0.8000 (1s)
+[lora_s0] paraphrase_original_filtered: n=300 acc=0.9033 (1s)
+[lora_s0] paraphrase_premise_filtered: n=300 acc=0.8500 (1s)
+[lora_s0] paraphrase_hypothesis_filtered: n=300 acc=0.8000 (1s)
+[lora_s0] attack_negation: n=9824 acc=0.7863 (19s)
+[lora_s0] attack_control: n=9824 acc=0.8318 (19s)
+[lora_s0] attack_long_premise: n=9824 acc=0.9066 (19s)
+[lora_s0] attack_typo: n=9772 acc=0.8383 (19s)
+[lora_s1] loading (lora)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 10476.37it/s]
+[lora_s1] original_en: n=9824 acc=0.9083 (18s)
+[lora_s1] xnli_en: n=5010 acc=0.8026 (10s)
+[lora_s1] xnli_de: n=5010 acc=0.6657 (11s)
+[lora_s1] swiss_gsw: n=15 acc=0.5333 (0s)
+[lora_s1] swiss_matched_de: n=15 acc=0.8667 (0s)
+[lora_s1] swiss_matched_en: n=15 acc=0.9333 (0s)
+[lora_s1] paraphrase_original: n=300 acc=0.8933 (1s)
+[lora_s1] paraphrase_premise: n=300 acc=0.8400 (1s)
+[lora_s1] paraphrase_hypothesis: n=300 acc=0.8033 (1s)
+[lora_s1] paraphrase_original_filtered: n=300 acc=0.8933 (1s)
+[lora_s1] paraphrase_premise_filtered: n=300 acc=0.8400 (1s)
+[lora_s1] paraphrase_hypothesis_filtered: n=300 acc=0.8033 (1s)
+[lora_s1] attack_negation: n=9824 acc=0.8130 (19s)
+[lora_s1] attack_control: n=9824 acc=0.8561 (19s)
+[lora_s1] attack_long_premise: n=9824 acc=0.9033 (19s)
+[lora_s1] attack_typo: n=9772 acc=0.8388 (18s)
+[lora_s2] loading (lora)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 10274.43it/s]
+[lora_s2] original_en: n=9824 acc=0.9096 (18s)
+[lora_s2] xnli_en: n=5010 acc=0.8012 (10s)
+[lora_s2] xnli_de: n=5010 acc=0.6633 (11s)
+[lora_s2] swiss_gsw: n=15 acc=0.4000 (0s)
+[lora_s2] swiss_matched_de: n=15 acc=0.7333 (0s)
+[lora_s2] swiss_matched_en: n=15 acc=0.9333 (0s)
+[lora_s2] paraphrase_original: n=300 acc=0.9033 (1s)
+[lora_s2] paraphrase_premise: n=300 acc=0.8333 (1s)
+[lora_s2] paraphrase_hypothesis: n=300 acc=0.8067 (1s)
+[lora_s2] paraphrase_original_filtered: n=300 acc=0.9033 (1s)
+[lora_s2] paraphrase_premise_filtered: n=300 acc=0.8333 (1s)
+[lora_s2] paraphrase_hypothesis_filtered: n=300 acc=0.8067 (1s)
+[lora_s2] attack_negation: n=9824 acc=0.7625 (19s)
+[lora_s2] attack_control: n=9824 acc=0.8685 (19s)
+[lora_s2] attack_long_premise: n=9824 acc=0.9072 (19s)
+[lora_s2] attack_typo: n=9772 acc=0.8457 (18s)
+Summarising
+# Robustness evaluation
+
+## Accuracy (%) per condition
+
+| condition | few_shot | lora (mean of 3) | lora_s0 | lora_s1 | lora_s2 | zero_shot |
+|---|---|---|---|---|---|---|
+| attack_control | 53.0 | 85.2 | 83.2 | 85.6 | 86.8 | 74.6 |
+| attack_long_premise | 69.0 | 90.6 | 90.7 | 90.3 | 90.7 | 70.6 |
+| attack_negation | 35.8 | 78.7 | 78.6 | 81.3 | 76.3 | 50.8 |
+| attack_typo | 65.1 | 84.1 | 83.8 | 83.9 | 84.6 | 68.6 |
+| original_en | 73.5 | 90.9 | 91.1 | 90.8 | 91.0 | 75.7 |
+| paraphrase_hypothesis | 69.3 | 80.3 | 80.0 | 80.3 | 80.7 | 70.0 |
+| paraphrase_hypothesis_filtered | 69.3 | 80.3 | 80.0 | 80.3 | 80.7 | 70.0 |
+| paraphrase_original | 75.3 | 90.0 | 90.3 | 89.3 | 90.3 | 77.3 |
+| paraphrase_original_filtered | 75.3 | 90.0 | 90.3 | 89.3 | 90.3 | 77.3 |
+| paraphrase_premise | 69.3 | 84.1 | 85.0 | 84.0 | 83.3 | 73.7 |
+| paraphrase_premise_filtered | 69.3 | 84.1 | 85.0 | 84.0 | 83.3 | 73.7 |
+| swiss_gsw | 33.3 | 40.0 | 26.7 | 53.3 | 40.0 | 26.7 |
+| swiss_matched_de | 60.0 | 82.2 | 86.7 | 86.7 | 73.3 | 53.3 |
+| swiss_matched_en | 73.3 | 93.3 | 93.3 | 93.3 | 93.3 | 73.3 |
+| xnli_de | 55.4 | 66.2 | 65.6 | 66.6 | 66.3 | 57.0 |
+| xnli_en | 65.6 | 80.0 | 79.7 | 80.3 | 80.1 | 68.1 |
+
+## Change in accuracy vs reference, in points (share of changed predictions)
+
+| pair | few_shot | lora (mean of 3) | lora_s0 | lora_s1 | lora_s2 | zero_shot |
+|---|---|---|---|---|---|---|
+| attack_control vs original_en | -20.5 (flip 44.5) | -5.7 (flip 9.8) | -7.9 (flip 12.3) | -5.2 (flip 9.5) | -4.1 (flip 7.5) | -1.1 (flip 13.7) |
+| attack_long_premise vs original_en | -4.6 (flip 14.1) | -0.4 (flip 2.5) | -0.4 (flip 2.4) | -0.5 (flip 2.7) | -0.2 (flip 2.3) | -5.0 (flip 15.0) |
+| attack_negation vs original_en | -37.8 (flip 52.4) | -12.2 (flip 17.5) | -12.4 (flip 17.7) | -9.5 (flip 14.7) | -14.7 (flip 20.0) | -24.9 (flip 42.8) |
+| attack_typo vs original_en | -8.4 (flip 20.2) | -6.8 (flip 10.6) | -7.2 (flip 10.7) | -6.9 (flip 10.8) | -6.4 (flip 10.3) | -7.1 (flip 17.1) |
+| paraphrase_hypothesis vs paraphrase_original | -6.0 (flip 23.7) | -9.7 (flip 17.7) | -10.3 (flip 18.0) | -9.0 (flip 18.3) | -9.7 (flip 16.7) | -7.3 (flip 20.0) |
+| paraphrase_hypothesis_filtered vs paraphrase_original_filtered | -6.0 (flip 23.7) | -9.7 (flip 17.7) | -10.3 (flip 18.0) | -9.0 (flip 18.3) | -9.7 (flip 16.7) | -7.3 (flip 20.0) |
+| paraphrase_premise vs paraphrase_original | -6.0 (flip 14.3) | -5.9 (flip 11.4) | -5.3 (flip 11.7) | -5.3 (flip 10.7) | -7.0 (flip 12.0) | -3.7 (flip 14.7) |
+| paraphrase_premise_filtered vs paraphrase_original_filtered | -6.0 (flip 14.3) | -5.9 (flip 11.4) | -5.3 (flip 11.7) | -5.3 (flip 10.7) | -7.0 (flip 12.0) | -3.7 (flip 14.7) |
+| swiss_gsw vs swiss_matched_de | -26.7 (flip 46.7) | -42.2 (flip 51.1) | -60.0 (flip 73.3) | -33.3 (flip 33.3) | -33.3 (flip 46.7) | -26.7 (flip 46.7) |
+| swiss_gsw vs swiss_matched_en | -40.0 (flip 53.3) | -53.3 (flip 66.7) | -66.7 (flip 80.0) | -40.0 (flip 53.3) | -53.3 (flip 66.7) | -46.7 (flip 60.0) |
+| swiss_matched_de vs swiss_matched_en | -13.3 (flip 40.0) | -11.1 (flip 22.2) | -6.7 (flip 20.0) | -6.7 (flip 20.0) | -20.0 (flip 26.7) | -20.0 (flip 46.7) |
+| xnli_de vs xnli_en | -10.3 (flip 32.4) | -13.8 (flip 28.0) | -14.0 (flip 29.2) | -13.7 (flip 27.3) | -13.8 (flip 27.5) | -11.1 (flip 30.6) |
+
+Wrote tables and figure to /gpfs/home4/scur0062/project/NLP_Group21_Project_Robustness/data/robustness/eval
+[16:45:38-30/11/26]
